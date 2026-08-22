@@ -38,24 +38,22 @@ const Modal: React.FC<ModalProps> = ({ isOpen, onClose, title, children, maxWidt
   if (!mounted) return null;
 
   return (
-    <div 
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-300 ease-in-out ${
-        visible ? 'opacity-100' : 'opacity-0'
-      }`}
+    <div
+      className={`fixed inset-0 z-50 flex items-center justify-center p-4 transition-opacity duration-300 ease-in-out ${visible ? 'opacity-100' : 'opacity-0'
+        }`}
     >
-      <div 
+      <div
         className="absolute inset-0 bg-black/40 backdrop-blur-sm cursor-pointer"
         onClick={onClose}
       />
-      
-      <div 
-        className={`relative w-full ${maxWidth} max-h-[90vh] bg-white shadow-2xl rounded-xl flex flex-col transition-all duration-300 ease-in-out transform border border-gray-100 ${
-          visible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
-        }`}
+
+      <div
+        className={`relative w-full ${maxWidth} max-h-[90vh] bg-white shadow-2xl rounded-xl flex flex-col transition-all duration-300 ease-in-out transform border border-gray-100 ${visible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'
+          }`}
       >
         <div className="flex items-center justify-between px-6 py-5 border-b border-gray-100 bg-gray-50/50 rounded-t-xl">
           <h2 className="text-xl font-bold text-gray-900">{title}</h2>
-          <button 
+          <button
             onClick={onClose}
             className="p-1.5 rounded-full text-gray-400 hover:text-gray-600 hover:bg-gray-100 transition-colors cursor-pointer focus:outline-none"
             aria-label="Fechar"

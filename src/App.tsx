@@ -18,6 +18,7 @@ import RegisterSupplierPage from "./pages/RegisterSupplierPage";
 import RegisterClientPage from "./pages/RegisterClientPage";
 import RegisterSellPage from "./pages/RegisterSellPage";
 import ConfirmedSellPage from "./pages/ConfirmedSellPage";
+import CashRegisterPage from "./pages/CashRegisterPage";
 import Login from "./pages/Login";
 
 function App() {
@@ -35,6 +36,7 @@ function App() {
         <Route element={<PrivateRoutes />}>
           <Route path="/" element={<SharedLayout />}>
             <Route index element={<Home />} />
+            <Route path="/caixa" element={<CashRegisterPage />} />
             <Route path="/vendas" element={<SalesPage />} />
             <Route path="/vendas/nova" element={<RegisterSellPage />} />
             <Route path="/vendas/:id" element={<RegisterSellPage />} />

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import type { OrderStatus } from "../types/order";
-import { CheckCircle, ChevronDown, Clock, Cog, XCircle, Truck, PackageCheck } from "lucide-react";
+import { CheckCircle, ChevronDown, Clock, Cog, XCircle, PackageCheck } from "lucide-react";
 
 const useClickOutside = (
   ref: React.RefObject<HTMLElement | null>,

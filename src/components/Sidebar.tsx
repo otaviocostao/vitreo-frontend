@@ -6,6 +6,7 @@ import {
   Settings,
   ShoppingCart,
   Users,
+  Wallet,
 } from "lucide-react";
 import SidebarButton from "./ui/SidebarButton";
 import SidebarAccordion from "./ui/SidebarAccordion";
@@ -35,6 +36,13 @@ const Sidebar = () => {
             { page_name: "Nova venda", to: "/vendas/nova" },
             { page_name: "Listagem de vendas", to: "/vendas" },
           ]}
+        />
+
+        <SidebarButton
+          page_name="Caixa"
+          to="/caixa"
+          icon={<Wallet size={iconSize} />}
+          end
         />
 
         <SidebarAccordion

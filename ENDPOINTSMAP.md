@@ -364,9 +364,40 @@ Campos de `CreateOrderDto` como **opcionais** (`PartialType`).
 
 ---
 
-## 9. Geral (`/`)
+## 9. Lançamentos de Caixa (`/cash-entries`)
+
+### Tabela de Rotas
+| Método | Rota | Proteção | Descrição |
+| :--- | :--- | :--- | :--- |
+| `POST` | `/cash-entries` | 🔒 Autenticado | Registra um novo recebimento no caixa |
+| `GET` | `/cash-entries` | 🔒 Autenticado | Lista recebimentos com filtros de data e busca |
+| `GET` | `/cash-entries/:id` | 🔒 Autenticado | Obtém detalhes de um lançamento pelo ID |
+| `PATCH`| `/cash-entries/:id` | 🔒 Autenticado | Atualiza dados de um lançamento específico |
+| `DELETE`| `/cash-entries/:id`| 🔒 Autenticado | Remove um lançamento pelo ID |
+
+---
+
+### DTOs do Módulo de Caixa
+
+#### 📂 `CreateCashEntryDto`
+```typescript
+{
+  clientName: string;            // Obrigatório. Nome do cliente ou pagador. Ex: "Maria Oliveira"
+  customerId?: string;           // Opcional. UUID do cliente cadastrado.
+  amount: number;                // Obrigatório. Valor pago em Reais. Ex: 500.00
+  paymentMethod: "CASH" | "CREDIT_CARD" | "DEBIT_CARD" | "PIX" | "PROMISSORY" | "BANK_SLIP" | "OTHER"; // Obrigatório.
+  installments?: number;         // Opcional. Número de parcelas (padrão 1). Ex: 5
+  entryDate: string;             // Obrigatório. Data do recebimento (YYYY-MM-DD). Ex: "2026-08-08"
+  description?: string;          // Opcional. Observações ou detalhes do recebimento. Ex: "Parcela 1/5 promissória"
+}
+```
+
+---
+
+## 10. Geral (`/`)
 
 ### Tabela de Rotas
 | Método | Rota | Proteção | Descrição |
 | :--- | :--- | :--- | :--- |
 | `GET` | `/` | 🔓 Pública | Rota de teste/Healthcheck (Hello World) |
+
