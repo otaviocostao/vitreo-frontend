@@ -10,9 +10,10 @@ interface SelectFieldProps extends React.SelectHTMLAttributes<HTMLSelectElement>
   id?: string;
   options: Option[]; 
   error?: string;
+  allowEmpty?: boolean;
 }
 
-const SelectField: React.FC<SelectFieldProps> = ({ label, id, options, className, error, ...rest }) => {
+const SelectField: React.FC<SelectFieldProps> = ({ label, id, options, className, error, allowEmpty = false, ...rest }) => {
   const errorClasses = error
     ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
     : 'border-gray-300 focus:border-blue-500 focus:ring-blue-500';
@@ -33,7 +34,7 @@ const SelectField: React.FC<SelectFieldProps> = ({ label, id, options, className
         `}
         {...rest}
       >
-        <option value="" disabled>Selecione...</option>
+        <option value="" disabled={!allowEmpty}>Selecione...</option>
         
         {options.map((option) => (
           <option key={option.value} value={option.value}>

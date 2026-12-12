@@ -1,4 +1,5 @@
 import type { BrandResponse } from "./marca";
+import type { BrazilianState } from "../lib/brazilianStates";
 
 export interface SupplierPayload {
   corporateName: string;
@@ -14,7 +15,7 @@ export interface SupplierPayload {
   complement?: string;
   neighborhood?: string;
   city?: string;
-  state?: string;
+  state?: BrazilianState | null;
   zipCode?: string;
   isActive?: boolean;
 }
@@ -34,7 +35,7 @@ export interface SupplierResponse {
   complement: string;
   neighborhood: string;
   city: string;
-  state: string;
+  state: BrazilianState | null;
   zipCode: string;
   brands: BrandResponse[];
   isActive: boolean;

@@ -1,3 +1,5 @@
+import type { BrazilianState } from '../lib/brazilianStates';
+
 export interface CustomerPayload {
   firstName: string;
   lastName: string;
@@ -14,7 +16,7 @@ export interface CustomerPayload {
   neighborhood?: string;
   complement?: string;
   city?: string;
-  state?: string;
+  state?: BrazilianState | null;
   zipCode?: string;
   observations?: string;
   isActive?: boolean;
@@ -37,7 +39,7 @@ export interface CustomerResponse {
   neighborhood: string;
   complement: string;
   city: string;
-  state: string;
+  state: BrazilianState | null;
   zipCode: string;
   observations: string;
   isActive: boolean;

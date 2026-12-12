@@ -8,7 +8,7 @@ import { formatZipCode, formatPhone } from "../helpers/formatters";
 import { formatCNPJ } from "../lib/utils";
 import { validateCNPJ, validatePhone, validateCEP } from "../lib/validators";
 import ErrorPopup from "../components/ErrorPopup";
-import { BRAZILIAN_STATE_OPTIONS } from "../lib/brazilianStates";
+import { BRAZILIAN_STATE_OPTIONS, type BrazilianState } from "../lib/brazilianStates";
 
 interface SettingsFormData {
   razaoSocial: string;
@@ -23,7 +23,7 @@ interface SettingsFormData {
   numero: string;
   bairro: string;
   cidade: string;
-  estado: string;
+  estado: BrazilianState | '';
   complemento: string;
 }
 
@@ -204,6 +204,7 @@ const Home = () => {
               value={formData.estado}
               onChange={handleChange}
               options={BRAZILIAN_STATE_OPTIONS}
+              allowEmpty
               className="md:col-span-4"
             />
             <InputField
