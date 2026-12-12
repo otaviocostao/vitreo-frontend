@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import InputField from '../components/ui/InputField';
+import SelectField from '../components/ui/SelectField';
 import FormSection from '../components/FormSection';
 import HeaderTitlePage from '../components/HeaderTitlePage';
 import SaveCancelButtonsArea from '../components/SaveCancelButtonsArea';
@@ -13,6 +14,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import { formatCNPJ } from '../lib/utils';
 import { formatZipCode, formatPhone } from '../helpers/formatters';
 import { validateCNPJ, validatePhone, validateCEP } from '../lib/validators';
+import { BRAZILIAN_STATE_OPTIONS } from '../lib/brazilianStates';
 
 interface SupplierFormData {
   corporateName: string;
@@ -91,7 +93,7 @@ const RegisterSupplierPage = () => {
     loadInitialData();
   }, [supplierId, isEditMode]);
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     let processedValue = value;
     if (name === 'cnpj') {
@@ -156,7 +158,7 @@ const RegisterSupplierPage = () => {
       neighborhood: formData.neighborhood,
       complement: formData.complement,
       city: formData.city,
-      state: formData.state,
+      state: formData.state || undefined,
       zipCode: cleanedZipCode,
     };
 
@@ -276,7 +278,7 @@ const RegisterSupplierPage = () => {
             <InputField label="Número" name="number" value={formData.number} onChange={handleChange} className="md:col-span-1" />
             <InputField label="Bairro" name="neighborhood" value={formData.neighborhood} onChange={handleChange} className="md:col-span-4" />
             <InputField label="Cidade" name="city" value={formData.city} onChange={handleChange} className="md:col-span-4" />
-            <InputField label="Estado" name="state" value={formData.state} onChange={handleChange} className="md:col-span-4" />
+            <SelectField label="Estado" id="state" name="state" value={formData.state} onChange={handleChange} options={BRAZILIAN_STATE_OPTIONS} className="md:col-span-4" />
             <InputField label="CEP" name="zipCode" value={formData.zipCode} onChange={handleChange} className="md:col-span-3" placeholder="00000-000" error={errors.zipCode} />
             <InputField label="Complemento" name="complement" value={formData.complement} onChange={handleChange} className="md:col-span-9" />
           </FormSection>

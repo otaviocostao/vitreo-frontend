@@ -10,6 +10,7 @@ import ErrorPopup from './ErrorPopup';
 import { formatCPF } from '../lib/utils';
 import { formatZipCode, formatPhone, formatRg } from '../helpers/formatters';
 import { validateCPF, validatePhone, validateCEP } from '../lib/validators';
+import { BRAZILIAN_STATE_OPTIONS } from '../lib/brazilianStates';
 
 
 interface AddClientModalProps {
@@ -112,7 +113,7 @@ const AddClientModal: React.FC<AddClientModalProps> = ({ isOpen, onClose, onSubm
       neighborhood: formData.bairro || '',
       complement: formData.complemento || '',
       city: formData.cidade || '',
-      state: formData.estado || '',
+      state: formData.estado || undefined,
       zipCode: cleanedCep || '',
       observations: formData.observacoes || undefined
     };
@@ -154,7 +155,7 @@ const AddClientModal: React.FC<AddClientModalProps> = ({ isOpen, onClose, onSubm
               <InputField label="Número" name="numero" value={formData.numero} onChange={handleChange} className="md:col-span-3" />
               <InputField label="Bairro" name="bairro" value={formData.bairro} onChange={handleChange} className="md:col-span-3" />
               <InputField label="Cidade" name="cidade" value={formData.cidade} onChange={handleChange} className="md:col-span-3" />
-              <InputField label="Estado" name="estado" value={formData.estado} onChange={handleChange} className="md:col-span-3" />
+              <SelectField label="Estado" id="estado" name="estado" value={formData.estado} onChange={handleChange} options={BRAZILIAN_STATE_OPTIONS} className="md:col-span-3" />
               <InputField label="CEP" name="cep" value={formData.cep} onChange={handleChange} className="md:col-span-3" error={errors.cep} />
               <InputField label="Complemento" name="complemento" value={formData.complemento} onChange={handleChange} className="md:col-span-9" />
             </FormSection>
